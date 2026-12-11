@@ -1,0 +1,2 @@
+# Only needed for xlsx output of build_report.py. md/csv/json and the other scripts are stdlib only.
+openpyxl>=3.1

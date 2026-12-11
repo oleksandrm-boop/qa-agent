@@ -1,0 +1,12 @@
+# Synthetic example: single web application.
+project: { name: Acme Web, repo_path: ../acme-web, default_environment: qa }
+environments:
+  qa: { api_base_url: https://api.qa.example.test, web_urls: { app: https://app.qa.example.test }, production: false }
+apps:
+  - { name: acme-web, type: web, url_ref: app, roles: [member, admin], auth_method: password, credential_ref: ACME }
+browsers: [chromium, firefox]
+integrations: { linear: { enabled: true, workspace: example, team: ACME, mode: read-only }, qasphere: { enabled: false }, github: { enabled: false } }
+
+production_restrictions: { allow_writes: false, allow_destructive: false }
+allowed_writes: []
+output_dirs: { evidence: ./output/evidence, reports: ./output/reports, recordings: ./output/recordings }

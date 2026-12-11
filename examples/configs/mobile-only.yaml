@@ -1,0 +1,16 @@
+# Synthetic example: mobile-only project (no web portals).
+project: { name: Acme Mobile, repo_path: ../acme-mobile, default_environment: qa }
+environments:
+  qa: { api_base_url: https://api.qa.example.test, production: false }
+apps:
+  - { name: acme-ios, type: ios, bundle_id: com.example.app, distribution: testflight }
+  - { name: acme-android, type: android, package_name: com.example.app }
+devices:
+  ios: [{ name: iphone, udid_env: IOS_QA_UDID }]
+  android: [{ name: emulator, avd: Pixel_Example_API_35 }]
+integrations: { linear: { enabled: false }, qasphere: { enabled: false }, github: { enabled: true, repo: example-org/acme-mobile, mode: read-only } }
+test_accounts: { user: { username_env: ACME_USER, password_env: ACME_PASSWORD } }
+
+production_restrictions: { allow_writes: false, allow_destructive: false }
+allowed_writes: []
+output_dirs: { evidence: ./output/evidence, reports: ./output/reports, recordings: ./output/recordings }

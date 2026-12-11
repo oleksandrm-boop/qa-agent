@@ -1,0 +1,20 @@
+# Synthetic example: consumer mobile app plus operator and admin web portals sharing one API.
+project: { name: Acme Club, repo_path: ../acme-club, default_environment: qa }
+environments:
+  qa:
+    api_base_url: https://api.qa.example.test
+    web_urls: { operator: https://operator.qa.example.test, admin: https://admin.qa.example.test, staff: https://staff.qa.example.test }
+    production: false
+apps:
+  - { name: club-ios, type: ios, bundle_id: com.example.club, distribution: testflight }
+  - { name: club-android, type: android, package_name: com.example.club }
+  - { name: club-operator, type: web, url_ref: operator, roles: [operator], auth_method: password, credential_ref: CLUB_OPERATOR }
+  - { name: club-admin, type: web, url_ref: admin, roles: [super-admin], auth_method: password, credential_ref: CLUB_ADMIN }
+  - { name: club-staff, type: web, url_ref: staff, roles: [staff], auth_method: token, credential_ref: CLUB_STAFF }
+  - { name: club-api, type: api, openapi: https://api.qa.example.test/openapi.json, credential_ref: CLUB_API }
+integrations: { linear: { enabled: true, workspace: example, team: CLUB, mode: read-only }, qasphere: { enabled: true, base_url: https://example.qasphere.com, project_code: CLUB, mode: read-only }, github: { enabled: true, repo: example-org/club, mode: read-only } }
+data_policy: { prefix: "QA-", cleanup: required, shared_fixtures: read-only }
+
+production_restrictions: { allow_writes: false, allow_destructive: false }
+allowed_writes: []
+output_dirs: { evidence: ./output/evidence, reports: ./output/reports, recordings: ./output/recordings }

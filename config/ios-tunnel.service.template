@@ -1,0 +1,18 @@
+# TEMPLATE ONLY. This repository never installs or enables it.
+# Copy, replace the <PLACEHOLDERS>, review, then install yourself, e.g. as a user unit:
+#   ~/.config/systemd/user/ios-tunnel.service  ->  systemctl --user daemon-reload
+# Running the tunnel for iOS 17+ usually needs root (raw network interfaces), so a
+# system unit may be required on your host. Verify the command against your
+# installed pymobiledevice3 version ('pymobiledevice3 remote tunneld --help').
+[Unit]
+Description=iOS RemoteXPC tunnel daemon for device testing
+After=network.target usbmuxd.service
+
+[Service]
+Type=simple
+ExecStart=<ABSOLUTE_PATH_TO>/pymobiledevice3 remote tunneld
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

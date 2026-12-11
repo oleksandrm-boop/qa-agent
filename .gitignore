@@ -1,0 +1,45 @@
+# secrets and local state
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.p8
+*.key
+*.mobileprovision
+*.cer
+*.keychain*
+auth-state*.json
+storage-state*.json
+secrets/
+# local project configs (examples are tracked, real ones are not)
+qa.project.yaml
+qa.project.json
+*.local.yaml
+*.local.json
+# generated artifacts
+evidence/
+reports/
+recordings/
+output/
+*.mp4
+*.mov
+*.webm
+*.png
+*.jpg
+*.apk
+*.ipa
+*.xcarchive
+*.zip
+!examples/**/*.png
+# tooling caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.cache/
+tmp/
+*.log
+*.lock
+.DS_Store

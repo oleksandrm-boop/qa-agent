@@ -1,0 +1,21 @@
+{
+  "name": "login-and-add-item",
+  "app": "acme-web",
+  "role": "member",
+  "capture": { "video": true, "trace": true, "screenshots": "on-failure", "console": true, "network": true },
+  "storage_state": { "save": "member-session" },
+  "steps": [
+    { "action": "goto", "path": "/index.html" },
+    { "action": "expect", "selector": "testid:login-form", "visible": true },
+    { "action": "fill", "selector": "testid:username", "value": "{{cred:username}}" },
+    { "action": "fill", "selector": "testid:password", "value": "{{cred:password}}" },
+    { "action": "select", "selector": "testid:plan", "value": "pro" },
+    { "action": "click", "selector": "testid:submit" },
+    { "action": "expect", "selector": "#welcome", "contains": "Welcome, " },
+    { "action": "screenshot", "name": "dashboard" },
+    { "action": "click", "selector": "testid:add-item" },
+    { "action": "expect", "selector": "#items li", "count": 3 },
+    { "action": "hover", "selector": "testid:add-item" },
+    { "action": "press", "key": "Tab" }
+  ]
+}

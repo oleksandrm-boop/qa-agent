@@ -1,0 +1,13 @@
+# Synthetic example: API-only project.
+project: { name: Acme API, repo_path: ../acme-api, default_environment: qa }
+environments:
+  qa: { api_base_url: https://api.qa.example.test, production: false }
+  production: { api_base_url: https://api.example.test, production: true }
+apps:
+  - { name: acme-api, type: api, openapi: https://api.qa.example.test/openapi.json, credential_ref: ACME_API }
+integrations: { linear: { enabled: false }, qasphere: { enabled: false }, github: { enabled: true, repo: example-org/acme-api, mode: read-only } }
+data_policy: { prefix: "QA-", cleanup: required, shared_fixtures: read-only }
+
+production_restrictions: { allow_writes: false, allow_destructive: false }
+allowed_writes: []
+output_dirs: { evidence: ./output/evidence, reports: ./output/reports, recordings: ./output/recordings }

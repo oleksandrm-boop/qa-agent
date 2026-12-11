@@ -1,0 +1,140 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.test/qa-agent/results.schema.json",
+  "title": "QA results file",
+  "description": "Input of scripts/reporting/build_report.py and coverage_matrix.py. Statuses are execution results; validation_status is a separate dimension (is the test case itself correct).",
+  "type": "object",
+  "required": ["report", "test_cases"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string" },
+    "report": {
+      "type": "object",
+      "required": ["title"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "type": {
+          "type": "string",
+          "enum": [
+            "functional", "story-ac", "bug-retest", "regression", "smoke",
+            "coverage-matrix", "release-readiness", "store-readiness",
+            "test-data", "clarification", "defect-investigation",
+            "cross-platform", "case-validation"
+          ]
+        },
+        "project": { "type": "string" },
+        "scope": { "type": "string" },
+        "generated_at": { "type": "string" },
+        "author": { "type": "string" },
+        "summary_notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Free key/value pairs, e.g. name, build, device, os, browser, app_version, api_base_url."
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "text": { "type": "string", "minLength": 1 },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" },
+          "affects": { "type": "array", "items": { "type": "string" } },
+          "needs": { "type": "string" }
+        }
+      }
+    },
+    "test_cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "priority": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+          "type": { "type": "string" },
+          "platform": { "type": "string" },
+          "preconditions": { "type": "array", "items": { "type": "string" } },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["action"],
+              "additionalProperties": false,
+              "properties": {
+                "action": { "type": "string" },
+                "expected": { "type": "string" },
+                "actual": { "type": "string" },
+                "status": {
+                  "type": "string",
+                  "enum": ["PASSED", "FAILED", "BLOCKED", "NOT TESTED"]
+                }
+              }
+            }
+          },
+          "expected": { "type": "string" },
+          "actual": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PASSED", "FAILED", "REPRODUCED", "NOT REPRODUCED", "NEEDS RETEST",
+              "BLOCKED", "NOT TESTED", "PARTIALLY IMPLEMENTED", "REQUIREMENT AMBIGUITY"
+            ]
+          },
+          "executed_at": { "type": "string" },
+          "environment": { "type": "string" },
+          "acceptance_criteria": { "type": "array", "items": { "type": "string" } },
+          "defect_refs": { "type": "array", "items": { "type": "string" } },
+          "evidence_refs": { "type": "array", "items": { "type": "string" } },
+          "blocker": { "type": "string" },
+          "validation_status": {
+            "type": "string",
+            "enum": [
+              "VERIFIED", "PARTIAL", "NOT-VERIFIABLE", "REQUIREMENTS-VERIFIED",
+              "NEEDS-CORRECTION", "NEEDS-CLARIFICATION"
+            ]
+          },
+          "validation_history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["date", "status"],
+              "additionalProperties": false,
+              "properties": {
+                "date": { "type": "string" },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "VERIFIED", "PARTIAL", "NOT-VERIFIABLE", "REQUIREMENTS-VERIFIED",
+                    "NEEDS-CORRECTION", "NEEDS-CLARIFICATION"
+                  ]
+                },
+                "note": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "_comment": "UiAutomator2 capabilities template. Replace placeholders; nothing here is a real id.",
+  "platformName": "Android",
+  "appium:automationName": "UiAutomator2",
+  "appium:udid": "${ANDROID_SERIAL}",
+  "appium:appPackage": "${APP_PACKAGE}",
+  "appium:appActivity": "${APP_ACTIVITY}",
+  "appium:noReset": true,
+  "appium:autoGrantPermissions": false,
+  "appium:newCommandTimeout": 300
+}

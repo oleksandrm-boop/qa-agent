@@ -1,0 +1,11 @@
+{
+  "name": "reuse-saved-session",
+  "app": "acme-web",
+  "role": "member",
+  "storage_state": { "use": "member-session" },
+  "steps": [
+    { "action": "goto", "path": "/index.html" },
+    { "action": "expect", "selector": "#welcome", "contains": "Welcome back" },
+    { "action": "screenshot", "name": "reused-session" }
+  ]
+}

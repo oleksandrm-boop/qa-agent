@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+Acme: Sign in to the web app
+
+2
+00:00:03,500 --> 00:00:08,000
+Step 1: Open the sign-in page
+
+3
+00:00:08,500 --> 00:00:13,000
+Step 2: Enter your email and password
+
+4
+00:00:13,500 --> 00:00:17,000
+Step 3: Select Sign in
+
+5
+00:00:17,500 --> 00:00:21,000
+You are all set

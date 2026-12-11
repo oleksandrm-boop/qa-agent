@@ -1,0 +1,73 @@
+# Project configuration for the QA Agent Framework.
+# Copy to ./qa.project.yaml (git-ignored) or point QA_PROJECT_CONFIG at it.
+# NEVER put credentials here: reference environment variable names or a secret store entry.
+project:
+  name: Acme Platform
+  repo_path: ../acme            # relative or absolute; read-only for QA by default
+  default_environment: qa
+
+environments:
+  qa:
+    api_base_url: https://api.qa.example.test
+    web_urls:
+      admin: https://admin.qa.example.test
+      portal: https://portal.qa.example.test
+    production: false
+  production:
+    api_base_url: https://api.example.test
+    production: true            # destructive operations are always refused here
+
+apps:
+  - name: acme-mobile
+    type: ios                   # web | ios | android | api
+    bundle_id: com.example.app
+    distribution: testflight
+  - name: acme-mobile-android
+    type: android
+    package_name: com.example.app
+  - name: acme-admin
+    type: web
+    url_ref: admin              # key in environments.<env>.web_urls
+    roles: [admin, support]
+    auth_method: password       # password | sso | token | none
+    credential_ref: ACME_ADMIN  # reads ACME_ADMIN_USER / ACME_ADMIN_PASSWORD from the environment
+  - name: acme-api
+    type: api
+    openapi: https://api.qa.example.test/openapi.json
+    credential_ref: ACME_API    # reads ACME_API_TOKEN
+
+design_sources:
+  - kind: figma                 # figma | prototype | screenshots | other
+    ref: https://www.figma.com/file/EXAMPLE
+integrations:
+  linear:    { enabled: true,  workspace: example-workspace, team: ACME, mode: read-only }
+  qasphere:  { enabled: true,  base_url: https://example.qasphere.com, project_code: ACME, mode: read-only }
+  github:    { enabled: true,  repo: example-org/acme, mode: read-only }
+
+test_accounts:                  # references only
+  admin: { username_env: ACME_ADMIN_USER, password_env: ACME_ADMIN_PASSWORD }
+
+devices:
+  ios:     [{ name: iphone-primary, udid_env: IOS_QA_UDID }]
+  android: [{ name: pixel-emulator, avd: Pixel_Example_API_35 }, { name: physical, serial_env: ANDROID_SERIAL }]
+browsers: [chromium]
+
+data_policy:
+  prefix: "QA-"                 # every record the agent creates starts with this
+  cleanup: required             # required | best-effort | none
+  shared_fixtures: read-only
+production_restrictions:
+  allow_writes: false
+  allow_destructive: false
+  hosts: [api.example.test]     # hosts treated as production by api_smoke.sh and the web runner
+allowed_writes: []              # e.g. [linear.comment, qasphere.update_case]; empty = none
+
+output_dirs:
+  evidence: ./output/evidence
+  reports: ./output/reports
+  recordings: ./output/recordings
+recording:
+  fps: 30
+  max_width: 1280
+  crf: 23
+  captions_language: en

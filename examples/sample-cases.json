@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {"id": "TC-001", "title": "Sign in with valid credentials redirects to dashboard",
+     "preconditions": "Registered user with role 'member' exists",
+     "steps": [{"action": "Open the sign-in page", "expected": "Form is shown"},
+               {"action": "Submit valid email and password", "expected": "Dashboard is displayed"}],
+     "expected": "User lands on the dashboard", "tags": ["auth", "smoke"], "priority": "P0"},
+    {"id": "TC-002", "title": "Login", "preconditions": "",
+     "steps": [{"action": "Log in", "expected": ""}],
+     "expected": "", "tags": ["Auth"], "priority": ""},
+    {"id": "TC-003", "title": "Sign in with valid credentials redirects to dashboard",
+     "preconditions": "Registered user exists",
+     "steps": [{"action": "Sign in", "expected": "Dashboard is displayed"}],
+     "expected": "Dashboard is displayed", "tags": ["auth"], "priority": "P1"},
+    {"id": "TC-004", "title": "Reject password reset with expired token",
+     "preconditions": "Expired reset token available",
+     "steps": [{"action": "Open reset link", "expected": "Error message about expired link"}],
+     "expected": "", "tags": [], "priority": "P2"}
+  ]
+}

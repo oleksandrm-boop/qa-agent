@@ -1,0 +1,16 @@
+{
+  "output": "guide.mp4",
+  "size": "1280x720",
+  "fps": 30,
+  "crf": 24,
+  "step_numbering": true,
+  "burn_captions": true,
+  "normalize_audio": true,
+  "title": { "text": "Acme: Sign in to the web app", "subtitle": "Synthetic example video", "duration": 2 },
+  "clips": [
+    { "file": "clip_a.mp4", "trim": { "start": 0.5, "end": 5 }, "caption": "Open the sign-in page",
+      "highlight": { "box": "300:200:400:120", "start": 1, "end": 3 } },
+    { "file": "clip_b_portrait_silent.mp4", "trim": { "start": 0, "end": 3 }, "caption": "Confirm on your phone" }
+  ],
+  "outro": { "text": "You are all set", "subtitle": "Contact support if you need help", "duration": 2 }
+}

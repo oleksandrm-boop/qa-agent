@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Acme Demo Portal</title>
+<style>body{font-family:sans-serif;max-width:480px;margin:40px auto}label{display:block;margin:8px 0}.hidden{display:none}</style></head>
+<body>
+<h1>Acme Demo Portal</h1>
+<form id="login" data-testid="login-form">
+  <label>Username <input name="username" data-testid="username"></label>
+  <label>Password <input name="password" type="password" data-testid="password"></label>
+  <label>Plan <select name="plan" data-testid="plan"><option value="basic">Basic</option><option value="pro">Pro</option></select></label>
+  <button type="submit" data-testid="submit">Sign in</button>
+  <p id="error" class="hidden" role="alert" data-testid="error">Invalid credentials</p>
+</form>
+<section id="dashboard" class="hidden" data-testid="dashboard">
+  <h2 id="welcome">Welcome</h2>
+  <ul id="items"><li>Item A</li><li>Item B</li></ul>
+  <button id="add" data-testid="add-item">Add item</button>
+</section>
+<script>
+  // Synthetic fixture: accepts the credentials the scenario passes via env vars.
+  const form = document.getElementById('login');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const u = form.username.value, p = form.password.value;
+    if (u === 'demo-user' && p === 'demo-pass') {
+      form.classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+      document.getElementById('welcome').textContent = 'Welcome, ' + u + ' (' + form.plan.value + ')';
+      sessionStorage.setItem('session', '1'); localStorage.setItem('user', u);
+    } else {
+      document.getElementById('error').classList.remove('hidden');
+    }
+  });
+  document.getElementById('add').addEventListener('click', () => {
+    const li = document.createElement('li'); li.textContent = 'Item ' + (document.querySelectorAll('#items li').length + 1);
+    document.getElementById('items').appendChild(li);
+  });
+  if (localStorage.getItem('user')) { form.classList.add('hidden'); document.getElementById('dashboard').classList.remove('hidden'); document.getElementById('welcome').textContent = 'Welcome back, ' + localStorage.getItem('user'); }
+</script>
+</body></html>

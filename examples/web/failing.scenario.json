@@ -1,0 +1,14 @@
+{
+  "name": "expected-failure-demo",
+  "app": "acme-web",
+  "role": "member",
+  "steps": [
+    { "action": "goto", "path": "/index.html" },
+    { "action": "fill", "selector": "testid:username", "value": "wrong" },
+    { "action": "fill", "selector": "testid:password", "value": "wrong" },
+    { "action": "click", "selector": "testid:submit" },
+    { "action": "expect", "selector": "testid:error", "visible": true },
+    { "action": "expect", "selector": "testid:dashboard", "visible": true, "timeout_ms": 1000 },
+    { "action": "screenshot", "name": "never-reached" }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": "1",
+  "report": {
+    "title": "Acme checkout story: functional QA",
+    "type": "story-ac",
+    "project": "Acme",
+    "scope": "PROJ-123 guest checkout",
+    "generated_at": "2025-01-15",
+    "author": "qa-agent (synthetic example)",
+    "summary_notes": [
+      "Synthetic data for demonstrating the report scripts."
+    ]
+  },
+  "environment": {
+    "name": "qa",
+    "build": "acme-web 1.4.0-rc1 (synthetic)",
+    "browser": "Chromium (example)",
+    "api_base_url": "https://api.qa.example.test"
+  },
+  "acceptance_criteria": [
+    {
+      "id": "AC-1",
+      "text": "A guest can add an item to the cart and see the updated total.",
+      "source": "PROJ-123"
+    },
+    {
+      "id": "AC-2",
+      "text": "A guest can pay with a valid test card and sees an order confirmation.",
+      "source": "PROJ-123"
+    },
+    {
+      "id": "AC-3",
+      "text": "An expired card shows an inline error and no order is created.",
+      "source": "PROJ-123"
+    },
+    {
+      "id": "AC-4",
+      "text": "A confirmation email is sent within one minute.",
+      "source": "PROJ-123"
+    }
+  ],
+  "blockers": [
+    {
+      "id": "BLK-1",
+      "description": "No mailbox test double available on qa.",
+      "affects": [
+        "TC-005"
+      ],
+      "needs": "Shared test inbox credentials via QA_MAILBOX_REF"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC-001",
+      "title": "Add item to cart updates total",
+      "priority": "high",
+      "type": "functional",
+      "platform": "web",
+      "preconditions": [
+        "Catalog contains item QA-ITEM-1"
+      ],
+      "steps": [
+        {
+          "action": "Open the product page for QA-ITEM-1",
+          "expected": "Product page renders",
+          "status": "PASSED"
+        },
+        {
+          "action": "Click Add to cart",
+          "expected": "Cart badge shows 1 and total equals item price",
+          "status": "PASSED"
+        }
+      ],
+      "expected": "Cart total equals item price",
+      "actual": "Total 19.99 shown, matches item price",
+      "status": "PASSED",
+      "executed_at": "2025-01-15T10:02:00Z",
+      "acceptance_criteria": [
+        "AC-1"
+      ],
+      "evidence_refs": [
+        "evidence/tc-001-cart.png"
+      ],
+      "validation_status": "VERIFIED",
+      "validation_history": [
+        {
+          "date": "2025-01-14",
+          "status": "NEEDS-CORRECTION",
+          "note": "Step 2 expected result was vague"
+        },
+        {
+          "date": "2025-01-15",
+          "status": "VERIFIED",
+          "note": "Corrected and executed"
+        }
+      ]
+    },
+    {
+      "id": "TC-002",
+      "title": "Pay with valid test card",
+      "priority": "critical",
+      "type": "functional",
+      "platform": "web",
+      "preconditions": [
+        "Cart contains QA-ITEM-1",
+        "Payment provider test mode enabled"
+      ],
+      "steps": [
+        {
+          "action": "Enter provider test card and submit",
+          "expected": "Confirmation page with order id"
+        }
+      ],
+      "expected": "Order confirmation shown",
+      "actual": "Confirmation shown with order id QA-ORD-1",
+      "status": "PASSED",
+      "acceptance_criteria": [
+        "AC-2"
+      ],
+      "evidence_refs": [
+        "evidence/tc-002-confirm.png"
+      ],
+      "validation_status": "VERIFIED"
+    },
+    {
+      "id": "TC-003",
+      "title": "Expired card shows inline error",
+      "priority": "high",
+      "type": "negative",
+      "platform": "web",
+      "steps": [
+        {
+          "action": "Enter a card with a past expiry date and submit",
+          "expected": "Inline error, no order created",
+          "status": "FAILED"
+        }
+      ],
+      "expected": "Inline error is shown and no order is created",
+      "actual": "Generic banner shown; an order in state pending was created",
+      "status": "FAILED",
+      "acceptance_criteria": [
+        "AC-3"
+      ],
+      "defect_refs": [
+        "PROJ-130"
+      ],
+      "evidence_refs": [
+        "evidence/tc-003-error.png",
+        "evidence/tc-003-api.json"
+      ],
+      "validation_status": "REQUIREMENTS-VERIFIED"
+    },
+    {
+      "id": "TC-004",
+      "title": "Cart persists after page reload",
+      "priority": "medium",
+      "type": "functional",
+      "platform": "web",
+      "expected": "Cart contents survive reload",
+      "acceptance_criteria": [
+        "AC-1"
+      ],
+      "validation_status": "NEEDS-CLARIFICATION"
+    },
+    {
+      "id": "TC-005",
+      "title": "Confirmation email arrives",
+      "priority": "medium",
+      "type": "integration",
+      "platform": "web",
+      "expected": "Email received within 60 seconds",
+      "status": "BLOCKED",
+      "blocker": "No test inbox available (BLK-1)",
+      "acceptance_criteria": [
+        "AC-4"
+      ],
+      "validation_status": "NOT-VERIFIABLE"
+    },
+    {
+      "id": "TC-001",
+      "title": "dup",
+      "status": "DONE",
+      "acceptance_criteria": [
+        "AC-9"
+      ]
+    }
+  ]
+}

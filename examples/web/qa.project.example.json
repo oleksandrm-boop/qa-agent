@@ -1,0 +1,15 @@
+{
+  "project": { "name": "Acme" },
+  "default_environment": "local",
+  "environments": {
+    "local": { "web_urls": { "acme-web": "http://127.0.0.1:8765" } }
+  },
+  "apps": [
+    { "name": "acme-web", "type": "web", "roles": ["member"], "auth_method": "password", "credential_ref": "member" }
+  ],
+  "test_accounts": {
+    "member": { "username_env": "ACME_MEMBER_USERNAME", "password_env": "ACME_MEMBER_PASSWORD" }
+  },
+  "production_restrictions": { "allow_writes": false },
+  "output_dirs": { "evidence": "evidence", "reports": "reports", "recordings": "recordings" }
+}
